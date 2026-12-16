@@ -1,6 +1,7 @@
 export type Commitment = {
   id: string;
   familyId: string;
+  loanNextPeriod?: string | null;
   name: string;
   amountLimit: number;
   /** Day of the month (1-31) the commitment is due; 29-31 clamp to each month's last day. */
@@ -16,6 +17,7 @@ export type Commitment = {
 };
 
 export type UpcomingCommitment = {
+  loanNextPeriod?: string | null;
   id: string;
   name: string;
   amountLimit: number;

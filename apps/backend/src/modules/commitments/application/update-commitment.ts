@@ -24,6 +24,7 @@ export const updateCommitment = async (
   if (!existing) {
     throw new Error("Commitment not found");
   }
+  if (existing.loanNextPeriod) throw new Error("Manage this payment from its loan");
 
   if (changes.amountLimit !== undefined) {
     assertValidAmountLimit(changes.amountLimit);

@@ -32,7 +32,8 @@
     "accounts": "Cuentas",
     "transactions": "Transacciones",
     "budgets": "Presupuestos",
-    "categories": "Categorías"
+    "categories": "Categorías",
+    "payments": "Pagos"
   },
   "categories": {
     "title": "Categorías",
@@ -44,7 +45,14 @@
     "nameLabel": "Nombre",
     "save": "Guardar",
     "cancel": "Cancelar",
-    "empty": "Todavía no hay categorías."
+    "empty": "Todavía no hay categorías.",
+    "create": "Crear categoría",
+    "manage": "Gestionar categorías",
+    "subFor": "Nueva subcategoría de {{name}}",
+    "actions": "Opciones de {{name}}",
+    "subCount_one": "{{count}} subcategoría",
+    "subCount_other": "{{count}} subcategorías",
+    "deleteError": "No se pudo borrar la categoría."
   },
   "accounts": {
     "title": "Cuentas",
@@ -104,7 +112,14 @@
     "empty": "Todavía no hay presupuestos para este mes.",
     "categoryLabel": "Categoría",
     "amountLabel": "Límite",
-    "currentCycle": "Ciclo actual: {{start}} – {{end}}"
+    "currentCycle": "Ciclo actual: {{start}} – {{end}}",
+    "editLimit": "Editar límite",
+    "limitFor": "Límite de {{name}}",
+    "remaining": "Quedan {{amount}}",
+    "over": "Exceso de {{amount}}",
+    "spentOf": "{{spent}} gastados de {{limit}}",
+    "allAssigned": "Todas tus categorías principales ya tienen presupuesto. Puedes crear otra desde el selector.",
+    "needCategory": "Crea tu primera categoría desde el selector."
   },
   "commitments": {
     "title": "Compromisos de pago",
@@ -128,11 +143,23 @@
     "dueInDays_one": "Vence en {{count}} día",
     "dueInDays_other": "Vence en {{count}} días",
     "overdue_one": "Vencido hace {{count}} día",
-    "overdue_other": "Vencido hace {{count}} días"
+    "overdue_other": "Vencido hace {{count}} días",
+    "pending": "Pendientes",
+    "paidThisMonth": "Pagados este mes",
+    "paidAhead": "Pagados por adelantado",
+    "paid": "Pagado",
+    "dueOn": "Vence el {{date}}",
+    "monthlyDue": "Día de vencimiento de cada mes",
+    "optionalCategory": "Categoría (opcional)",
+    "needName": "Escribe el nombre del compromiso.",
+    "needAmount": "Ingresa un monto mayor que cero.",
+    "needDay": "Elige un día del 1 al 31.",
+    "needAccount": "Agrega una cuenta activa en Cuentas."
   },
   "common": {
     "logout": "Cerrar sesión",
-    "loading": "Cargando…"
+    "loading": "Cargando…",
+    "saveError": "No se pudo guardar. Intenta de nuevo."
   },
   "settings": {
     "title": "Configuración",
@@ -152,6 +179,61 @@
       "system": "Sistema",
       "light": "Claro",
       "dark": "Oscuro"
+    }
+  },
+  "loans": {
+    "title": "Créditos",
+    "add": "Agregar crédito",
+    "create": "Crear crédito y compromiso",
+    "detail": "Detalle del crédito",
+    "empty": "Todavía no tienes créditos registrados.",
+    "loadError": "No se pudieron cargar los créditos.",
+    "name": "Nombre del crédito",
+    "original": "Monto original",
+    "opening": "Capital pendiente al registrar el crédito",
+    "priorInterest": "Intereses pagados antes de Ikis (opcional)",
+    "rate": "Tasa de interés (%)",
+    "ratePeriod": "Periodicidad de la tasa",
+    "monthly": "Mensual",
+    "annual": "Anual",
+    "installment": "Cuota mensual",
+    "firstDue": "Fecha del primer pago en Ikis",
+    "createsCommitment": "La cuota aparecerá en Pagos cada mes a partir de esta fecha.",
+    "principalPaid": "Capital pagado",
+    "balance": "Capital pendiente",
+    "interestPaid": "Intereses pagados",
+    "knownInterest": "Intereses registrados desde el alta",
+    "totalPaid": "Total pagado",
+    "knownTotal": "Total pagado desde el alta",
+    "progress": "{{percent}} % del capital pagado",
+    "next": "Cuota de {{amount}} · Vence el {{date}}",
+    "pay": "Pagar cuota",
+    "extra": "Abonar a capital",
+    "extraAmount": "Monto del abono a capital",
+    "statementInterest": "Intereses de esta cuota según el extracto",
+    "paidDate": "Fecha del pago",
+    "after": "Saldo después del pago: {{amount}}",
+    "paymentSplit": "Salida de {{amount}} · Capital {{principal}} · Intereses {{interest}}",
+    "edit": "Editar cuota y cuenta",
+    "closed": "Crédito cerrado",
+    "close": "Cerrar crédito",
+    "confirmClose": "¿Confirmas que ya no quedan intereses por pagar? Se cerrará el crédito y se detendrán sus vencimientos.",
+    "history": "Historial de pagos",
+    "emptyHistory": "Aún no has registrado pagos en Ikis.",
+    "period": "Cuota de {{period}}",
+    "confirmUndo": "¿Deshacer este pago y devolver el dinero a la cuenta de origen? Si el crédito está cerrado, volverá a estar activo.",
+    "errors": {
+      "invalidAmount": "Revisa los montos ingresados.",
+      "invalidDate": "Revisa la fecha ingresada.",
+      "invalidBalance": "El monto supera el capital disponible para esta operación.",
+      "invalidData": "Revisa los datos del crédito.",
+      "invalidRate": "Revisa la tasa y su periodicidad.",
+      "invalidInterest": "Los intereses deben estar entre cero y la cuota.",
+      "accountUnavailable": "La cuenta ya no está disponible.",
+      "currencyMismatch": "Elige una cuenta en la moneda del crédito.",
+      "notFound": "No se encontró el crédito o el pago.",
+      "closed": "El crédito está cerrado.",
+      "stale": "Los datos cambiaron. Actualiza la pantalla y revisa el historial."
     }
   }
 }

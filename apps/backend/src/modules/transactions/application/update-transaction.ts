@@ -30,6 +30,7 @@ export const updateTransaction = async (
   if (!existing) {
     throw new Error("Transaction not found");
   }
+  if (existing.loanId) throw new Error("Manage this payment from its loan");
 
   const amount = changes.amount ?? existing.amount;
   const categoryId = changes.categoryId !== undefined ? changes.categoryId : existing.categoryId;

@@ -9,6 +9,7 @@ export const transactions = sqliteTable("transactions", {
   accountId: text("account_id")
     .notNull()
     .references(() => accounts.id),
+  loanId: text("loan_id"),
   categoryId: text("category_id").references(() => categories.id, { onDelete: "set null" }),
   createdByUserId: text("created_by_user_id")
     .notNull()

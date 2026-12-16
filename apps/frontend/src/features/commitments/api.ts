@@ -2,6 +2,7 @@ import { apiFetch } from "@/lib/api-client";
 
 export type Commitment = {
   id: string;
+  loanNextPeriod?: string | null;
   familyId: string;
   name: string;
   amountLimit: number;
@@ -17,6 +18,7 @@ export type Commitment = {
 
 export type UpcomingCommitment = {
   id: string;
+  loanNextPeriod?: string | null;
   name: string;
   amountLimit: number;
   period: string;

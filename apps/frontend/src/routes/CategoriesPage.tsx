@@ -1,3 +1,5 @@
+import { Menu } from "@base-ui/react/menu";
+import { ChevronDown, Ellipsis } from "lucide-react";
 import type { FormEvent } from "react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -15,7 +17,7 @@ import {
 
 type DialogState =
   | { mode: "create-root" }
-  | { mode: "create-sub"; parentId: string }
+  | { mode: "create-sub"; parent: Category }
   | { mode: "rename"; category: Category };
 
 export function CategoriesPage() {
@@ -28,6 +30,8 @@ export function CategoriesPage() {
   const [name, setName] = useState("");
 
   function openDialog(state: DialogState, initialName = "") {
+    createCategory.reset();
+    renameCategory.reset();
     setDialog(state);
     setName(initialName);
   }
@@ -47,7 +51,7 @@ export function CategoriesPage() {
     if (dialog.mode === "create-root") {
       createCategory.mutate({ name: trimmed, parentId: null }, { onSuccess: closeDialog });
     } else if (dialog.mode === "create-sub") {
-      createCategory.mutate({ name: trimmed, parentId: dialog.parentId }, { onSuccess: closeDialog });
+      createCategory.mutate({ name: trimmed, parentId: dialog.parent.id }, { onSuccess: closeDialog });
     } else {
       renameCategory.mutate({ id: dialog.category.id, name: trimmed }, { onSuccess: closeDialog });
     }
@@ -57,6 +61,28 @@ export function CategoriesPage() {
     if (window.confirm(t("categories.deleteConfirm", { name: category.name }))) {
       deleteCategory.mutate(category.id);
     }
+  }
+
+  function actions(category: Category) {
+    return (
+      <Menu.Root>
+        <Menu.Trigger render={<Button variant="ghost" size="icon" aria-label={t("categories.actions", { name: category.name })} />}>
+          <Ellipsis />
+        </Menu.Trigger>
+        <Menu.Portal>
+          <Menu.Positioner align="end" sideOffset={4} className="z-40">
+            <Menu.Popup className="min-w-36 rounded-lg border bg-popover p-1 text-sm shadow-md">
+              <Menu.Item className="cursor-pointer rounded px-3 py-2 data-highlighted:bg-accent" onClick={() => openDialog({ mode: "rename", category }, category.name)}>
+                {t("categories.rename")}
+              </Menu.Item>
+              <Menu.Item className="cursor-pointer rounded px-3 py-2 text-destructive data-highlighted:bg-accent" disabled={deleteCategory.isPending} onClick={() => handleDelete(category)}>
+                {t("categories.delete")}
+              </Menu.Item>
+            </Menu.Popup>
+          </Menu.Positioner>
+        </Menu.Portal>
+      </Menu.Root>
+    );
   }
 
   return (
@@ -73,58 +99,34 @@ export function CategoriesPage() {
 
       <ul className="flex flex-col gap-2">
         {categories?.map((category) => (
-          <li key={category.id} className="rounded-xl border border-border bg-card p-3">
-            <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2">
-              <span className="font-medium">{category.name}</span>
-              <div className="flex flex-wrap gap-1.5">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => openDialog({ mode: "create-sub", parentId: category.id })}
-                >
-                  {t("categories.addSubcategory")}
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => openDialog({ mode: "rename", category }, category.name)}
-                >
-                  {t("categories.rename")}
-                </Button>
-                <Button variant="destructive" size="sm" disabled={deleteCategory.isPending} onClick={() => handleDelete(category)}>
-                  {t("categories.delete")}
-                </Button>
-              </div>
-            </div>
-            {category.children.length > 0 && (
-              <ul className="mt-2 flex flex-col gap-2 border-l pl-4">
+          <li key={category.id} className="relative rounded-xl border border-border bg-card px-3">
+            <details className="group">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center gap-2 pr-11">
+                <ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
+                <span className="min-w-0 break-words font-medium">{category.name}</span>
+                <span className="ml-auto text-xs text-muted-foreground">{t("categories.subCount", { count: category.children.length })}</span>
+              </summary>
+              <ul className="border-t py-1 pl-5">
                 {category.children.map((child) => (
-                  <li key={child.id} className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2">
-                    <span>{child.name}</span>
-                    <div className="flex flex-wrap gap-1.5">
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => openDialog({ mode: "rename", category: child }, child.name)}
-                      >
-                        {t("categories.rename")}
-                      </Button>
-                      <Button variant="destructive" size="sm" disabled={deleteCategory.isPending} onClick={() => handleDelete(child)}>
-                        {t("categories.delete")}
-                      </Button>
-                    </div>
+                  <li key={child.id} className="flex items-center justify-between gap-2">
+                    <span>{child.name}</span>{actions(child)}
                   </li>
                 ))}
               </ul>
-            )}
+              <Button variant="ghost" size="sm" className="mb-2 text-primary" onClick={() => openDialog({ mode: "create-sub", parent: category })}>
+                {t("categories.addSubcategory")}
+              </Button>
+            </details>
+            <div className="absolute right-1 top-1.5">{actions(category)}</div>
           </li>
         ))}
       </ul>
 
+      {deleteCategory.isError && <p role="alert">{t("categories.deleteError")}</p>}
       <Dialog open={dialog !== null} onOpenChange={(open) => !open && closeDialog()}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>{dialog?.mode === "rename" ? t("categories.rename") : t("categories.addRoot")}</DialogTitle>
+            <DialogTitle>{dialog?.mode === "rename" ? t("categories.rename") : dialog?.mode === "create-sub" ? t("categories.subFor", { name: dialog.parent.name }) : t("categories.addRoot")}</DialogTitle>
           </DialogHeader>
           <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
             <div className="flex flex-col gap-2">
@@ -136,11 +138,12 @@ export function CategoriesPage() {
                 autoFocus
               />
             </div>
+            {(renameCategory.isError || createCategory.isError) && <p role="alert">{t("common.saveError")}</p>}
             <DialogFooter>
               <Button type="button" variant="outline" onClick={closeDialog}>
                 {t("categories.cancel")}
               </Button>
-              <Button type="submit" disabled={createCategory.isPending || renameCategory.isPending}>
+              <Button type="submit" disabled={!name.trim() || createCategory.isPending || renameCategory.isPending}>
                 {t("categories.save")}
               </Button>
             </DialogFooter>

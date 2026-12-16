@@ -7,6 +7,7 @@ export const commitments = sqliteTable("commitments", {
   familyId: text("family_id").notNull(),
   name: text("name").notNull(),
   amountLimit: integer("amount_limit").notNull(),
+  loanNextPeriod: text("loan_next_period"),
   dueDay: integer("due_day").notNull(),
   accountId: text("account_id")
     .notNull()

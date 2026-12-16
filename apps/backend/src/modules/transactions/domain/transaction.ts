@@ -2,6 +2,7 @@ export type Transaction = {
   id: string;
   familyId: string;
   accountId: string;
+  loanId?: string | null;
   categoryId: string | null;
   createdByUserId: string;
   /** Minor currency units. Negative = expense, positive = income. */

@@ -3,6 +3,7 @@ import { apiFetch } from "@/lib/api-client";
 
 export type Transaction = {
   id: string;
+  loanId?: string | null;
   familyId: string;
   accountId: string;
   categoryId: string | null;

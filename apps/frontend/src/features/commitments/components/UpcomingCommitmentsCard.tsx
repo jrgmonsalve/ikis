@@ -1,3 +1,4 @@
+import { useLoans } from "@/features/loans/api";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
@@ -24,6 +25,7 @@ function dueLabel(daysUntil: number, t: (key: string, options?: Record<string, u
 
 export function UpcomingCommitmentsCard({ commitments, isLoading }: UpcomingCommitmentsCardProps) {
   const { t } = useTranslation();
+  const loans = useLoans();
   const markPaid = useMarkCommitmentPaid();
   const [budgetError, setBudgetError] = useState<{ id: string; remaining: number } | null>(null);
 
@@ -70,10 +72,10 @@ export function UpcomingCommitmentsCard({ commitments, isLoading }: UpcomingComm
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                <span className="font-medium tabular-nums">{formatMoney(commitment.amountLimit, "COP")}</span>
-                <Button variant="outline" size="sm" disabled={markPaid.isPending} onClick={() => handleMarkPaid(commitment)}>
+                <span className="font-medium tabular-nums">{formatMoney(commitment.amountLimit, loans.data?.find(loan => loan.id === commitment.id)?.currency ?? "COP")}</span>
+                {commitment.loanNextPeriod ? <Link className="text-sm font-medium text-primary" to={`/loans/${commitment.id}/pay`}>{t("loans.pay")}</Link> : <Button variant="outline" size="sm" disabled={markPaid.isPending} onClick={() => handleMarkPaid(commitment)}>
                   {t("commitments.markPaid")}
-                </Button>
+                </Button>}
               </div>
             </div>
             {budgetError?.id === commitment.id && (

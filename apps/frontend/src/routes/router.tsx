@@ -1,3 +1,4 @@
+import { LoanPage, NewLoanPage } from "./LoanPage";
 import { createBrowserRouter } from "react-router";
 import { AccountsPage } from "./AccountsPage";
 import { BudgetsPage } from "./BudgetsPage";
@@ -32,6 +33,9 @@ export const router = createBrowserRouter([
               { path: "/transactions", element: <TransactionsPage /> },
               { path: "/budgets", element: <BudgetsPage /> },
               { path: "/commitments", element: <CommitmentsPage /> },
+              { path: "/loans/new", element: <NewLoanPage /> },
+              { path: "/loans/:id", element: <LoanPage /> },
+              { path: "/loans/:id/pay", element: <LoanPage pay /> },
               { path: "/settings", element: <SettingsPage /> },
             ],
           },

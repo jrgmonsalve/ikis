@@ -1,5 +1,5 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { Home, LogOut, PieChart, Plus, Settings, Tags, Wallet } from "lucide-react";
+import { Home, LogOut, PieChart, Plus, Settings, CalendarDays, Wallet } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, NavLink, Outlet, useNavigate, useOutletContext } from "react-router";
@@ -86,7 +86,7 @@ export function RootLayout() {
             <Plus className="size-5" />
           </button>
           <TabLink to="/budgets" icon={PieChart} label={t("nav.budgets")} />
-          <TabLink to="/categories" icon={Tags} label={t("nav.categories")} />
+          <TabLink to="/commitments" icon={CalendarDays} label={t("nav.payments")} />
         </div>
       </nav>
 

@@ -1,3 +1,4 @@
+import { LoansSection } from "@/features/loans/LoanSummary";
 import { useTranslation } from "react-i18next";
 import { useOutletContext } from "react-router";
 import { AccountsSummaryCard } from "@/features/accounts/components/AccountsSummaryCard";
@@ -79,6 +80,7 @@ export function Dashboard() {
       <div className="-mt-4 rounded-t-3xl bg-background px-4 pt-5">
         <div className="mx-auto flex max-w-lg flex-col gap-6">
           <AccountsSummaryCard accounts={accounts} isLoading={accountsLoading} />
+          <LoansSection />
           <UpcomingCommitmentsCard commitments={upcomingCommitments} isLoading={upcomingCommitmentsLoading} />
           <BudgetStatusList budgetStatus={budgetStatus} isLoading={budgetsLoading} categoryName={categoryName} />
           <RecentTransactionsList transactions={transactions} isLoading={transactionsLoading} categoryName={categoryName} />

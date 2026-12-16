@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AddMovementDialog } from "@/components/AddMovementDialog";
@@ -55,12 +56,14 @@ function TransactionsList({ onEdit }: { onEdit: (transaction: Transaction) => vo
               >
                 {formatMoney(transaction.amount, account?.currency ?? "COP")}
               </span>
+              {transaction.loanId ? <Link className="text-sm text-primary" to={`/loans/${transaction.loanId}`}>{t("loans.detail")}</Link> : <>
               <Button variant="ghost" size="sm" onClick={() => onEdit(transaction)}>
                 {t("categories.rename")}
               </Button>
               <Button variant="destructive" size="sm" onClick={() => handleDelete(transaction)}>
                 {t("categories.delete")}
               </Button>
+              </>}
             </div>
           </li>
         );

@@ -32,7 +32,8 @@
     "accounts": "Accounts",
     "transactions": "Transactions",
     "budgets": "Budgets",
-    "categories": "Categories"
+    "categories": "Categories",
+    "payments": "Payments"
   },
   "categories": {
     "title": "Categories",
@@ -44,7 +45,14 @@
     "nameLabel": "Name",
     "save": "Save",
     "cancel": "Cancel",
-    "empty": "No categories yet."
+    "empty": "No categories yet.",
+    "create": "Create category",
+    "manage": "Manage categories",
+    "subFor": "New subcategory of {{name}}",
+    "actions": "Options for {{name}}",
+    "subCount_one": "{{count}} subcategory",
+    "subCount_other": "{{count}} subcategories",
+    "deleteError": "Could not delete this category."
   },
   "accounts": {
     "title": "Accounts",
@@ -104,7 +112,14 @@
     "empty": "No budgets for this month yet.",
     "categoryLabel": "Category",
     "amountLabel": "Limit",
-    "currentCycle": "Current cycle: {{start}} – {{end}}"
+    "currentCycle": "Current cycle: {{start}} – {{end}}",
+    "editLimit": "Edit limit",
+    "limitFor": "Limit for {{name}}",
+    "remaining": "{{amount}} remaining",
+    "over": "{{amount}} over budget",
+    "spentOf": "{{spent}} spent of {{limit}}",
+    "allAssigned": "All your top-level categories already have a budget. Create another in the list above.",
+    "needCategory": "Create your first category in the list above."
   },
   "commitments": {
     "title": "Payment commitments",
@@ -128,11 +143,23 @@
     "dueInDays_one": "Due in {{count}} day",
     "dueInDays_other": "Due in {{count}} days",
     "overdue_one": "Overdue by {{count}} day",
-    "overdue_other": "Overdue by {{count}} days"
+    "overdue_other": "Overdue by {{count}} days",
+    "pending": "Pending",
+    "paidThisMonth": "Paid this month",
+    "paidAhead": "Paid ahead",
+    "paid": "Paid",
+    "dueOn": "Due {{date}}",
+    "monthlyDue": "Due day each month",
+    "optionalCategory": "Category (optional)",
+    "needName": "Enter the commitment name.",
+    "needAmount": "Enter an amount greater than zero.",
+    "needDay": "Choose a day from 1 to 31.",
+    "needAccount": "Add an active account in Accounts."
   },
   "common": {
     "logout": "Log out",
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "saveError": "Could not save. Try again."
   },
   "settings": {
     "title": "Settings",
@@ -152,6 +179,61 @@
       "system": "System",
       "light": "Light",
       "dark": "Dark"
+    }
+  },
+  "loans": {
+    "title": "Loans",
+    "add": "Add loan",
+    "create": "Create loan and commitment",
+    "detail": "Loan details",
+    "empty": "No loans recorded yet.",
+    "loadError": "Could not load loans.",
+    "name": "Loan name",
+    "original": "Original principal",
+    "opening": "Outstanding principal at setup",
+    "priorInterest": "Interest paid before Ikis (optional)",
+    "rate": "Interest rate (%)",
+    "ratePeriod": "Rate period",
+    "monthly": "Monthly",
+    "annual": "Annual",
+    "installment": "Monthly installment",
+    "firstDue": "First payment due in Ikis",
+    "createsCommitment": "The installment will appear in Payments every month starting on this date.",
+    "principalPaid": "Principal paid",
+    "balance": "Principal remaining",
+    "interestPaid": "Interest paid",
+    "knownInterest": "Interest recorded since setup",
+    "totalPaid": "Total paid",
+    "knownTotal": "Total paid since setup",
+    "progress": "{{percent}}% of principal paid",
+    "next": "Installment of {{amount}} · Due {{date}}",
+    "pay": "Pay installment",
+    "extra": "Pay extra principal",
+    "extraAmount": "Extra principal amount",
+    "statementInterest": "Interest on this installment per statement",
+    "paidDate": "Payment date",
+    "after": "Balance after payment: {{amount}}",
+    "paymentSplit": "Debit {{amount}} · Principal {{principal}} · Interest {{interest}}",
+    "edit": "Edit installment and account",
+    "closed": "Loan closed",
+    "close": "Close loan",
+    "confirmClose": "Confirm that no interest remains due. This will close the loan and stop its recurring payments.",
+    "history": "Payment history",
+    "emptyHistory": "No payments recorded in Ikis yet.",
+    "period": "Installment for {{period}}",
+    "confirmUndo": "Undo this payment and return the money to its account? A closed loan will reopen.",
+    "errors": {
+      "invalidAmount": "Check the amounts entered.",
+      "invalidDate": "Check the date entered.",
+      "invalidBalance": "Amount exceeds the principal available for this operation.",
+      "invalidData": "Check the loan details.",
+      "invalidRate": "Check the rate and its period.",
+      "invalidInterest": "Interest must be between zero and the installment.",
+      "accountUnavailable": "Account unavailable.",
+      "currencyMismatch": "Choose an account in the loan currency.",
+      "notFound": "Loan or payment not found.",
+      "closed": "This loan is closed.",
+      "stale": "Data changed. Refresh and review the payment history."
     }
   }
 }

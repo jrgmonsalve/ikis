@@ -31,7 +31,11 @@ export const listUpcomingCommitments = async (
   const upcoming: UpcomingCommitment[] = [];
 
   for (const commitment of commitments) {
-    const period = startingPeriodFor(commitment.dueDay, commitment.createdAt, today);
+    const period = commitment.loanNextPeriod ?? startingPeriodFor(commitment.dueDay, commitment.createdAt, today);
+    const thisMonth = today.slice(0, 7);
+    if (commitment.loanNextPeriod && period > thisMonth && await commitmentRepository.findPayment(familyId, commitment.id, thisMonth)) {
+      continue;
+    }
     const payment = await commitmentRepository.findPayment(familyId, commitment.id, period);
     if (payment) {
       continue;
@@ -41,6 +45,7 @@ export const listUpcomingCommitments = async (
     const daysUntil = daysBetween(today, dueDate);
     upcoming.push({
       id: commitment.id,
+      ...(commitment.loanNextPeriod ? { loanNextPeriod: commitment.loanNextPeriod } : {}),
       name: commitment.name,
       amountLimit: commitment.amountLimit,
       period,

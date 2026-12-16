@@ -33,6 +33,7 @@ export const markCommitmentPaid = async (
   if (!commitment) {
     throw new Error("Commitment not found");
   }
+  if (commitment.loanNextPeriod) throw new Error("Manage this payment from its loan");
 
   const existing = await commitmentRepository.findPayment(familyId, commitmentId, period);
   if (existing) {

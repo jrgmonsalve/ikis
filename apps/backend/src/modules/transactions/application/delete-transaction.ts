@@ -18,6 +18,7 @@ export const deleteTransaction = async (
   if (!existing) {
     throw new Error("Transaction not found");
   }
+  if (existing.loanId) throw new Error("Manage this payment from its loan");
 
   return transactionRepository.delete(familyId, id, existing);
 };

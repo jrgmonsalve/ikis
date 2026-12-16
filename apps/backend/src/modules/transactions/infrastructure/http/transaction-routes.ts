@@ -128,6 +128,9 @@ transactionRoutes.delete("/:id", async (c) => {
     if (err instanceof Error && err.message === "Transaction not found") {
       return c.json({ error: err.message }, 404);
     }
+    if (err instanceof Error && err.message === "Manage this payment from its loan") {
+      return c.json({ error: err.message }, 409);
+    }
     throw err;
   }
 });

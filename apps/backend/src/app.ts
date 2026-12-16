@@ -1,3 +1,4 @@
+import { loanRoutes } from "./modules/loans/infrastructure/http/loan-routes";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { accountRoutes } from "./modules/accounts/infrastructure/http/account-routes";
@@ -30,6 +31,7 @@ export const createApp = () => {
   v1.route("/", userRoutes);
   v1.route("/families", familyRoutes);
   v1.route("/categories", categoryRoutes);
+  v1.route("/loans", loanRoutes);
   v1.route("/accounts", accountRoutes);
   v1.route("/transactions", transactionRoutes);
   v1.route("/transfers", transferRoutes);

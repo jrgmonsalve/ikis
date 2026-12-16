@@ -5,8 +5,9 @@ import { InMemoryCommitmentRepository } from "../in-memory-commitment-repository
 describe("listUpcomingCommitments", () => {
   it("includes a commitment due soon", async () => {
     const commitmentRepository = new InMemoryCommitmentRepository();
-    await commitmentRepository.create({ familyId: "family-1", name: "Arriendo", amountLimit: 800000, dueDay: 28, accountId: "acc-1" });
+    const commitment = await commitmentRepository.create({ familyId: "family-1", name: "Arriendo", amountLimit: 800000, dueDay: 28, accountId: "acc-1" });
 
+    commitment.createdAt = new Date("2026-09-26T00:00:00Z");
     const upcoming = await listUpcomingCommitments({ commitmentRepository }, { familyId: "family-1", today: "2026-09-26" });
 
     expect(upcoming).toHaveLength(1);

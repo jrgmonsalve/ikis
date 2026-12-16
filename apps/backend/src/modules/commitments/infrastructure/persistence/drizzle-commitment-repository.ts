@@ -27,6 +27,7 @@ export class DrizzleCommitmentRepository implements CommitmentRepository {
       createdAt: new Date(),
       archivedAt: null,
       notifyDaysBefore: 3,
+      loanNextPeriod: null,
       categoryId: null,
       familyId: input.familyId,
       name: input.name,

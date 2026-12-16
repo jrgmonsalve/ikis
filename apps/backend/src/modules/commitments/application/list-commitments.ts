@@ -20,7 +20,9 @@ export const listCommitments = async (
 
   const withStatus = await Promise.all(
     commitments.map(async (commitment) => {
-      const currentPeriod = startingPeriodFor(commitment.dueDay, commitment.createdAt, today);
+      let currentPeriod = commitment.loanNextPeriod ?? startingPeriodFor(commitment.dueDay, commitment.createdAt, today);
+      const thisMonth = today.slice(0, 7);
+      if (commitment.loanNextPeriod && currentPeriod > thisMonth && await commitmentRepository.findPayment(familyId, commitment.id, thisMonth)) currentPeriod = thisMonth;
       return {
         ...commitment,
         currentPeriod,
