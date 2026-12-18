@@ -16,11 +16,11 @@ export function sortBudgetStatusByExecution(budgetStatus: BudgetStatus[]): Budge
 }
 
 export function sumBudgetAvailable(budgetStatus: BudgetStatus[]): number {
-  return budgetStatus.reduce((sum, budget) => sum + (budget.amountLimit - budget.spent), 0);
+  return budgetStatus.reduce((sum, budget) => budget.isPaused ? sum : sum + budget.amountLimit - budget.spent, 0);
 }
 
 export function sumBudgetLimit(budgetStatus: BudgetStatus[]): number {
-  return budgetStatus.reduce((sum, budget) => sum + budget.amountLimit, 0);
+  return budgetStatus.reduce((sum, budget) => budget.isPaused ? sum : sum + budget.amountLimit, 0);
 }
 
 export function calculateUnassignedFunds(assignableFunds: number, budgetStatus: BudgetStatus[]): number {

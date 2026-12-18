@@ -61,6 +61,7 @@ export class DrizzleBudgetRepository implements BudgetRepository {
     const row: Budget = {
       id: crypto.randomUUID(),
       createdAt: new Date(),
+      isPaused: false,
       ...input,
     };
 
@@ -80,11 +81,13 @@ export class DrizzleBudgetRepository implements BudgetRepository {
       ...input,
     }));
 
-    // D1 caps bound parameters per statement at 100; 7 columns/row keeps each chunk well under that.
+    // D1 caps bound parameters per statement at 100.
     const chunkSize = 10;
     const statements = [];
     for (let i = 0; i < rows.length; i += chunkSize) {
-      statements.push(this.db.insert(budgets).values(rows.slice(i, i + chunkSize)));
+      statements.push(this.db.insert(budgets).values(rows.slice(i, i + chunkSize)).onConflictDoNothing({
+        target: [budgets.familyId, budgets.categoryId, budgets.period],
+      }));
     }
 
     await this.db.batch(statements as [(typeof statements)[number], ...(typeof statements)[number][]]);
@@ -112,6 +115,7 @@ export class DrizzleBudgetRepository implements BudgetRepository {
         period: budgets.period,
         periodEnd: budgets.periodEnd,
         amountLimit: budgets.amountLimit,
+        isPaused: budgets.isPaused,
         spent: sql<number>`COALESCE(SUM(CASE WHEN ${transactions.amount} < 0 THEN -${transactions.amount} ELSE 0 END), 0)`.mapWith(
           Number,
         ),

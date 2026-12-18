@@ -3,8 +3,14 @@ import type { BudgetStatus } from "./api";
 import { calculateUnassignedFunds, sortBudgetStatusByExecution, sumBudgetAvailable, sumBudgetLimit } from "./summary";
 
 function budget(amountLimit: number, spent: number): BudgetStatus {
-  return { id: "b1", categoryId: "c1", period: "2026-07", periodEnd: "2026-07-31", amountLimit, spent };
+  return { id: "b1", categoryId: "c1", period: "2026-07", periodEnd: "2026-07-31", amountLimit, spent, isPaused: false };
 }
+
+it("excludes paused budgets from the dashboard totals", () => {
+  const budgets = [budget(200, 50), { ...budget(800, 300), isPaused: true }];
+  expect(sumBudgetLimit(budgets)).toBe(200);
+  expect(calculateUnassignedFunds(1000, budgets)).toBe(850);
+});
 
 describe("sumBudgetAvailable", () => {
   it("sums the remaining amount per budget, not the original limit", () => {

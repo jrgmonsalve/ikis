@@ -140,6 +140,7 @@ describe("DrizzleBudgetRepository", () => {
         period: "2026-07-01",
         periodEnd: "2026-07-31",
         amountLimit: 200000,
+        isPaused: false,
         spent: 0,
       },
     ]);

@@ -7,6 +7,7 @@ export type Budget = {
   /** Last day of the cycle, inclusive ('YYYY-MM-DD'). */
   periodEnd: string;
   amountLimit: number;
+  isPaused: boolean;
   createdAt: Date;
 };
 
@@ -16,6 +17,7 @@ export type BudgetStatus = {
   period: string;
   periodEnd: string;
   amountLimit: number;
+  isPaused: boolean;
   spent: number;
 };
 

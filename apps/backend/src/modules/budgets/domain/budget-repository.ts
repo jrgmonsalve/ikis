@@ -8,10 +8,12 @@ export type NewBudget = {
   /** Last day of the cycle, inclusive ('YYYY-MM-DD'). */
   periodEnd: string;
   amountLimit: number;
+  isPaused?: boolean;
 };
 
 export type BudgetChanges = {
   amountLimit?: number;
+  isPaused?: boolean;
 };
 
 export interface BudgetRepository {

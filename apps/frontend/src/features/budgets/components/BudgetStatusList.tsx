@@ -1,9 +1,13 @@
+import { Pencil } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
+import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import type { BudgetStatus } from "@/features/budgets/api";
 import { sortBudgetStatusByExecution } from "@/features/budgets/summary";
 import { formatMoney } from "@/lib/format";
+import { BudgetEditDialog } from "./BudgetEditDialog";
 
 type BudgetStatusListProps = {
   budgetStatus: BudgetStatus[] | undefined;
@@ -13,7 +17,8 @@ type BudgetStatusListProps = {
 
 export function BudgetStatusList({ budgetStatus, isLoading, categoryName }: BudgetStatusListProps) {
   const { t } = useTranslation();
-  const orderedBudgetStatus = budgetStatus ? sortBudgetStatusByExecution(budgetStatus) : [];
+  const [editing, setEditing] = useState<BudgetStatus | null>(null);
+  const orderedBudgetStatus = sortBudgetStatusByExecution(budgetStatus?.filter((budget) => !budget.isPaused) ?? []);
 
   return (
     <section className="flex flex-col gap-2">
@@ -24,17 +29,27 @@ export function BudgetStatusList({ budgetStatus, isLoading, categoryName }: Budg
         </Link>
       </div>
       {isLoading && <p className="text-sm text-muted-foreground">{t("common.loading")}</p>}
-      {!isLoading && budgetStatus?.length === 0 && <p className="text-sm text-muted-foreground">{t("budgets.empty")}</p>}
+      {!isLoading && budgetStatus && orderedBudgetStatus.length === 0 && (
+        <p className="text-sm text-muted-foreground">{t(budgetStatus.length > 0 ? "budgets.noActive" : "budgets.empty")}</p>
+      )}
       <ul className="flex flex-col gap-2">
         {orderedBudgetStatus.map((budget) => {
           const percent = Math.min(100, Math.round((budget.spent / budget.amountLimit) * 100));
           return (
             <li key={budget.id} className="flex flex-col gap-2 rounded-xl border border-border bg-card p-3">
-              <div className="flex items-center justify-between">
-                <span>{categoryName(budget.categoryId)}</span>
-                <span className="font-medium tabular-nums">
+              <div className="flex items-center gap-2">
+                <span className="mr-auto min-w-0 break-words">{categoryName(budget.categoryId)}</span>
+                <span className="text-right font-medium tabular-nums">
                   {formatMoney(budget.amountLimit - budget.spent, "COP")} / {formatMoney(budget.amountLimit, "COP")}
                 </span>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label={t("budgets.limitFor", { name: categoryName(budget.categoryId) })}
+                  onClick={() => setEditing(budget)}
+                >
+                  <Pencil aria-hidden="true" />
+                </Button>
               </div>
               <Progress value={percent} className="[&_[data-slot=progress-track]]:h-5">
                 <span
@@ -50,6 +65,7 @@ export function BudgetStatusList({ budgetStatus, isLoading, categoryName }: Budg
           );
         })}
       </ul>
+      {editing && <BudgetEditDialog budget={editing} name={categoryName(editing.categoryId)} onClose={() => setEditing(null)} />}
     </section>
   );
 }

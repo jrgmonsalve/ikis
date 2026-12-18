@@ -52,6 +52,7 @@ export const ensureCurrentCycleBudgets = async (
       period: cycle.start,
       periodEnd: cycle.end,
       amountLimit: budget.amountLimit,
+      isPaused: budget.isPaused,
     })),
   );
 

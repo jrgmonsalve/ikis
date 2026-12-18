@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { familyQueryKey } from "@/features/family/hooks";
-import type { CycleRange, NewBudget } from "./api";
+import type { BudgetChanges, CycleRange, NewBudget } from "./api";
 import { createBudget, defineBudgetCycle, getBudgetStatus, getCurrentCycle, updateBudget } from "./api";
 
 export const budgetsQueryKey = ["budgets"] as const;
@@ -23,7 +23,7 @@ export function useCreateBudget() {
 export function useUpdateBudget() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, amountLimit }: { id: string; amountLimit: number }) => updateBudget(id, amountLimit),
+    mutationFn: ({ id, changes }: { id: string; changes: BudgetChanges }) => updateBudget(id, changes),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: budgetsQueryKey }),
   });
 }

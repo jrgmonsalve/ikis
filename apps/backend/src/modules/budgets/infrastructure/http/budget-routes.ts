@@ -117,15 +117,21 @@ budgetRoutes.put("/cycle", async (c) => {
 budgetRoutes.patch("/:id", async (c) => {
   const familyId = c.get("familyId") as string;
   const id = c.req.param("id");
-  const body = await c.req.json<{ amountLimit?: number }>();
-  if (body.amountLimit === undefined) {
-    return c.json({ error: "amountLimit is required" }, 400);
+  const { amountLimit, isPaused } = await c.req.json<{ amountLimit?: number; isPaused?: boolean }>();
+  if (amountLimit === undefined && isPaused === undefined) {
+    return c.json({ error: "amountLimit or isPaused is required" }, 400);
+  }
+  if (amountLimit !== undefined && (typeof amountLimit !== "number" || !Number.isFinite(amountLimit))) {
+    return c.json({ error: "amountLimit must be a number" }, 400);
+  }
+  if (isPaused !== undefined && typeof isPaused !== "boolean") {
+    return c.json({ error: "isPaused must be a boolean" }, 400);
   }
 
   const budgetRepository = new DrizzleBudgetRepository(createDb(c.env.DB));
 
   try {
-    const budget = await updateBudget({ budgetRepository }, { familyId, id, changes: { amountLimit: body.amountLimit } });
+    const budget = await updateBudget({ budgetRepository }, { familyId, id, changes: { amountLimit, isPaused } });
     return c.json(budget);
   } catch (err) {
     if (err instanceof Error && err.message === "Budget not found") {

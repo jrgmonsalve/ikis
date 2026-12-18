@@ -25,7 +25,7 @@
     "viewAll": "Ver todo",
     "capital": "Capital",
     "totalBudget": "Presupuesto",
-    "budgetVsCapital": "Diferencia presupuesto vs capital"
+    "budgetDifference": "Diferencia"
   },
   "nav": {
     "home": "Inicio",
@@ -114,6 +114,13 @@
     "amountLabel": "Límite",
     "currentCycle": "Ciclo actual: {{start}} – {{end}}",
     "editLimit": "Editar límite",
+    "pause": "Pausar",
+    "paused": "Pausados",
+    "reactivate": "Reactivar",
+    "reactivateFor": "Reactivar {{name}}",
+    "pauseHelp": "Si lo pausas, saldrá del dashboard hasta que lo reactives en Presupuestos.",
+    "reactivateHelp": "Los gastos de esta categoría en el ciclo actual cuentan para el límite.",
+    "noActive": "No hay presupuestos activos en este ciclo.",
     "limitFor": "Límite de {{name}}",
     "remaining": "Quedan {{amount}}",
     "over": "Exceso de {{amount}}",

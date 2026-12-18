@@ -42,7 +42,7 @@ export function Dashboard() {
   return (
     <div className="-mx-4 flex flex-col">
       <div
-        className="px-4 pt-4 pb-8 text-primary-foreground"
+        className="px-4 py-4 text-primary-foreground"
         style={{ background: "linear-gradient(180deg, var(--primary) 0%, var(--hero-gradient-end) 100%)" }}
       >
         <div className="mx-auto flex max-w-lg flex-col gap-1">
@@ -58,26 +58,29 @@ export function Dashboard() {
           {cycleRange && (
             <p className="text-xs text-hero-foreground/60">{formatCycleRange(cycleRange.start, cycleRange.end, i18n.language)}</p>
           )}
-          {showBudgetSummary && (
-            <div className="mt-3 flex flex-col gap-1 text-base font-bold text-hero-foreground">
-              <div className="flex items-center justify-between gap-3">
-                <span>{t("dashboard.capital")}</span>
-                <span className="tabular-nums">{formatMoney(assignableFunds, "COP")}</span>
-              </div>
-              <div className="flex items-center justify-between gap-3">
-                <span>{t("dashboard.totalBudget")}</span>
-                <span className="tabular-nums">{formatMoney(totalBudget, "COP")}</span>
-              </div>
-              <div className="flex items-center justify-between gap-3">
-                <span>{t("dashboard.budgetVsCapital")}</span>
-                <span className="tabular-nums">{formatMoney(unassigned, "COP")}</span>
-              </div>
-            </div>
-          )}
         </div>
       </div>
 
-      <div className="-mt-4 rounded-t-3xl bg-background px-4 pt-5">
+      {showBudgetSummary && (
+        <div className="sticky top-0 z-10 border-b border-primary-foreground/20 bg-primary px-4 py-2 text-primary-foreground shadow-sm">
+          <dl className="mx-auto grid max-w-lg grid-cols-3 gap-2 text-xs sm:text-sm">
+            <div className="min-w-0">
+              <dt>{t("dashboard.capital")}</dt>
+              <dd className="break-words font-bold tabular-nums">{formatMoney(assignableFunds, "COP")}</dd>
+            </div>
+            <div className="min-w-0 text-center">
+              <dt>{t("dashboard.totalBudget")}</dt>
+              <dd className="break-words font-bold tabular-nums">{formatMoney(totalBudget, "COP")}</dd>
+            </div>
+            <div className="min-w-0 text-right">
+              <dt>{t("dashboard.budgetDifference")}</dt>
+              <dd className="break-words font-bold tabular-nums">{formatMoney(unassigned, "COP")}</dd>
+            </div>
+          </dl>
+        </div>
+      )}
+
+      <div className="bg-background px-4 pt-5">
         <div className="mx-auto flex max-w-lg flex-col gap-6">
           <AccountsSummaryCard accounts={accounts} isLoading={accountsLoading} />
           <LoansSection />
