@@ -9,7 +9,7 @@ import { BudgetStatusList } from "./BudgetStatusList";
 beforeAll(() => i18n.changeLanguage("es"));
 
 function budget(id: string, categoryId: string, amountLimit: number, spent: number): BudgetStatus {
-  return { id, categoryId, period: "2026-07", periodEnd: "2026-07-31", amountLimit, spent };
+  return { id, categoryId, period: "2026-07", periodEnd: "2026-07-31", amountLimit, spent, isPaused: false };
 }
 
 function renderList(props: React.ComponentProps<typeof BudgetStatusList>) {
@@ -48,6 +48,17 @@ describe("BudgetStatusList", () => {
   it("caps the displayed percentage at 100 when spending exceeds the limit", () => {
     renderList({ budgetStatus: [budget("over", "c1", 100, 250)], isLoading: false, categoryName: (id) => id });
     expect(screen.getByText("100%")).toBeInTheDocument();
+  });
+
+  it("hides paused budgets and offers limit editing for active budgets", () => {
+    renderList({
+      budgetStatus: [budget("food", "Alimentación", 100, 30), { ...budget("travel", "Viajes", 400, 100), isPaused: true }],
+      isLoading: false,
+      categoryName: (id) => id,
+    });
+
+    expect(screen.getByRole("button", { name: "Límite de Alimentación" })).toBeInTheDocument();
+    expect(screen.queryByText("Viajes")).not.toBeInTheDocument();
   });
 
   it("shows the remaining amount available to spend, not the amount already spent", () => {

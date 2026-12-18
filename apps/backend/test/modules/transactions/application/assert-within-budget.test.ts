@@ -30,6 +30,31 @@ const setup = () => {
 };
 
 describe("assertWithinBudget", () => {
+  it("carries a pause forward and counts spending from the pause after reactivation", async () => {
+    const { familyRepository } = setup();
+    const budgetRepository = new InMemoryBudgetRepository([
+      { familyId: FAMILY_ID, categoryId: "category-1", amount: -120000, occurredAt: "2026-08-10", deletedAt: null },
+    ]);
+    const budget = await budgetRepository.create({
+      familyId: FAMILY_ID,
+      categoryId: "category-1",
+      period: "2026-07-01",
+      periodEnd: "2026-07-31",
+      amountLimit: 100000,
+      isPaused: true,
+    });
+    const expense = { familyId: FAMILY_ID, category: rootCategory(), occurredAt: "2026-08-11", requestedAmount: 50000, today: TODAY };
+
+    await expect(assertWithinBudget({ budgetRepository, familyRepository }, expense)).resolves.toBeUndefined();
+    const [current] = await budgetRepository.findActiveOn(FAMILY_ID, TODAY);
+    expect.assert(current);
+    expect(current).toMatchObject({ isPaused: true, amountLimit: 100000 });
+
+    await budgetRepository.update(FAMILY_ID, current.id, { isPaused: false, amountLimit: 150000 });
+    await expect(assertWithinBudget({ budgetRepository, familyRepository }, expense)).rejects.toMatchObject({ remaining: 30000 });
+    expect(await budgetRepository.findById(FAMILY_ID, budget.id)).toMatchObject({ isPaused: true, amountLimit: 100000 });
+  });
+
   it("allows an expense within the remaining budget", async () => {
     const { familyRepository } = setup();
     const budgetRepository = new InMemoryBudgetRepository();

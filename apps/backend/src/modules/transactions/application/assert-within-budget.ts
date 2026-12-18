@@ -50,7 +50,7 @@ export const assertWithinBudget = async (
   await ensureCurrentCycleBudgets(budgetRepository, familyId, family, today);
   const statuses = await budgetRepository.getStatusActiveOn(familyId, occurredAt);
   const status = statuses.find((entry) => entry.categoryId === budgetCategoryId);
-  if (!status) {
+  if (!status || status.isPaused) {
     return;
   }
 

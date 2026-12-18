@@ -25,7 +25,7 @@
     "viewAll": "View all",
     "capital": "Capital",
     "totalBudget": "Budget",
-    "budgetVsCapital": "Budget vs capital difference"
+    "budgetDifference": "Difference"
   },
   "nav": {
     "home": "Home",
@@ -114,6 +114,13 @@
     "amountLabel": "Limit",
     "currentCycle": "Current cycle: {{start}} – {{end}}",
     "editLimit": "Edit limit",
+    "pause": "Pause",
+    "paused": "Paused",
+    "reactivate": "Reactivate",
+    "reactivateFor": "Reactivate {{name}}",
+    "pauseHelp": "Pausing hides this budget from the dashboard until you reactivate it in Budgets.",
+    "reactivateHelp": "This category’s expenses in the current cycle count toward the limit.",
+    "noActive": "There are no active budgets in this cycle.",
     "limitFor": "Limit for {{name}}",
     "remaining": "{{amount}} remaining",
     "over": "{{amount}} over budget",

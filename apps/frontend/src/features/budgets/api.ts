@@ -7,6 +7,7 @@ export type Budget = {
   period: string;
   periodEnd: string;
   amountLimit: number;
+  isPaused: boolean;
   createdAt: string;
 };
 
@@ -16,6 +17,7 @@ export type BudgetStatus = {
   period: string;
   periodEnd: string;
   amountLimit: number;
+  isPaused: boolean;
   spent: number;
 };
 
@@ -32,8 +34,13 @@ export function createBudget(input: NewBudget): Promise<Budget> {
   return apiFetch<Budget>("/budgets", { method: "POST", body: input });
 }
 
-export function updateBudget(id: string, amountLimit: number): Promise<Budget> {
-  return apiFetch<Budget>(`/budgets/${id}`, { method: "PATCH", body: { amountLimit } });
+export type BudgetChanges = {
+  amountLimit?: number;
+  isPaused?: boolean;
+};
+
+export function updateBudget(id: string, changes: BudgetChanges): Promise<Budget> {
+  return apiFetch<Budget>(`/budgets/${id}`, { method: "PATCH", body: changes });
 }
 
 export type CycleRange = {

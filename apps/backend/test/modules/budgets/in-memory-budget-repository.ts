@@ -53,6 +53,7 @@ export class InMemoryBudgetRepository implements BudgetRepository {
     const budget: Budget = {
       id: crypto.randomUUID(),
       createdAt: new Date(),
+      isPaused: false,
       ...input,
     };
     this.budgets.push(budget);
@@ -72,6 +73,9 @@ export class InMemoryBudgetRepository implements BudgetRepository {
     }
     if (changes.amountLimit !== undefined) {
       budget.amountLimit = changes.amountLimit;
+    }
+    if (changes.isPaused !== undefined) {
+      budget.isPaused = changes.isPaused;
     }
     return budget;
   }
@@ -97,6 +101,7 @@ export class InMemoryBudgetRepository implements BudgetRepository {
         period: budget.period,
         periodEnd: budget.periodEnd,
         amountLimit: budget.amountLimit,
+        isPaused: budget.isPaused,
         spent,
       };
     });

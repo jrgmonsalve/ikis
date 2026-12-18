@@ -70,6 +70,30 @@ describe("budget routes", () => {
     expect(updated.amountLimit).toBe(300000);
   });
 
+  it("pauses a current budget and reactivates it with an adjusted limit", async () => {
+    const app = createApp();
+    const { authHeader, categoryId } = await setup();
+    const headers = { "Content-Type": "application/json", Authorization: authHeader };
+    const createResponse = await app.request("/api/v1/budgets", {
+      method: "POST", headers, body: JSON.stringify({ categoryId, amountLimit: 200000 }),
+    }, env);
+    expect(createResponse.status).toBe(201);
+    const { id } = await createResponse.json<{ id: string }>();
+
+    const pause = await app.request(`/api/v1/budgets/${id}`, {
+      method: "PATCH", headers, body: JSON.stringify({ isPaused: true }),
+    }, env);
+    expect(pause.status).toBe(200);
+    const status = await app.request(`/api/v1/budgets?date=${todayIsoDate()}`, { headers }, env);
+    expect(await status.json()).toMatchObject([{ id, isPaused: true, amountLimit: 200000 }]);
+
+    const resume = await app.request(`/api/v1/budgets/${id}`, {
+      method: "PATCH", headers, body: JSON.stringify({ isPaused: false, amountLimit: 150000 }),
+    }, env);
+    expect(resume.status).toBe(200);
+    expect(await resume.json()).toMatchObject({ id, isPaused: false, amountLimit: 150000 });
+  });
+
   it("requires a date query param", async () => {
     const app = createApp();
     const { authHeader } = await setup();
