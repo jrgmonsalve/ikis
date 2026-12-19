@@ -25,6 +25,7 @@
     "viewAll": "Ver todo",
     "capital": "Capital",
     "totalBudget": "Presupuesto",
+    "budgetSpent": "Presupuesto ejecutado",
     "budgetDifference": "Diferencia"
   },
   "nav": {
@@ -132,6 +133,8 @@
     "title": "Compromisos de pago",
     "add": "Agregar compromiso",
     "edit": "Editar compromiso",
+    "editAction": "Editar",
+    "editNamed": "Editar {{name}}",
     "empty": "Todavía no hay compromisos de pago.",
     "nameLabel": "Nombre",
     "amountLabel": "Monto",

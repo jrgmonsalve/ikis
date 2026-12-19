@@ -25,6 +25,7 @@
     "viewAll": "View all",
     "capital": "Capital",
     "totalBudget": "Budget",
+    "budgetSpent": "Budget spent",
     "budgetDifference": "Difference"
   },
   "nav": {
@@ -132,6 +133,8 @@
     "title": "Payment commitments",
     "add": "Add commitment",
     "edit": "Edit commitment",
+    "editAction": "Edit",
+    "editNamed": "Edit {{name}}",
     "empty": "No payment commitments yet.",
     "nameLabel": "Name",
     "amountLabel": "Amount",

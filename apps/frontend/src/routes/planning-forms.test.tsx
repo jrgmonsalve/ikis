@@ -72,6 +72,30 @@ it.each(["budgets", "commitments"])("keeps the %s draft when a new category is s
   }));
 });
 
+it("opens a recurring payment's edit form from its visible edit button", async () => {
+  const commitment = {
+    id: "internet", name: "Internet", amountLimit: 90000, dueDay: 18, accountId: "wallet",
+    categoryId: null, currentPeriod: "2026-12", paidThisPeriod: false, archivedAt: null,
+  };
+  vi.stubGlobal("fetch", async (url: string) => {
+    const path = new URL(url).pathname;
+    if (path === "/api/v1/commitments") return Response.json([commitment]);
+    if (path === "/api/v1/accounts") return Response.json([{ id: "wallet", name: "Efectivo", archivedAt: null }]);
+    return Response.json([]);
+  });
+
+  const user = userEvent.setup();
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  render(<QueryClientProvider client={client}><MemoryRouter><CommitmentsPage /></MemoryRouter></QueryClientProvider>);
+
+  const edit = await screen.findByRole("button", { name: "Editar Internet" });
+  expect(edit).toHaveTextContent("Editar");
+  await user.click(edit);
+  const form = within(await screen.findByRole("dialog", { name: "Internet" }));
+  expect(form.getByLabelText("Monto")).toHaveValue("90.000");
+  expect(form.getByRole("button", { name: "Desactivar" })).toBeEnabled();
+});
+
 it("edits and pauses a budget from the dashboard list, then reactivates it in Budgets", async () => {
   let budget = { id: "travel", categoryId: "travel-category", amountLimit: 500000, spent: 50000, isPaused: false };
   vi.stubGlobal("fetch", async (url: string, options: RequestInit) => {

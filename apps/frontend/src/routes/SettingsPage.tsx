@@ -2,7 +2,7 @@ import type { FormEvent } from "react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -121,10 +121,15 @@ export function SettingsPage() {
 
       <section className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-4">
         <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">{t("settings.commitmentsSection")}</h2>
-        <Link to="/commitments">
-          <Button type="button" variant="outline" className="w-full">
-            {t("settings.manageCommitments")}
-          </Button>
+        <Link to="/commitments" className={buttonVariants({ variant: "outline", className: "w-full" })}>
+          {t("settings.manageCommitments")}
+        </Link>
+      </section>
+
+      <section className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-4">
+        <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">{t("categories.title")}</h2>
+        <Link to="/categories" className={buttonVariants({ variant: "outline", className: "w-full" })}>
+          {t("categories.manage")}
         </Link>
       </section>
 
