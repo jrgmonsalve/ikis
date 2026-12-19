@@ -23,6 +23,10 @@ export function sumBudgetLimit(budgetStatus: BudgetStatus[]): number {
   return budgetStatus.reduce((sum, budget) => budget.isPaused ? sum : sum + budget.amountLimit, 0);
 }
 
+export function sumBudgetSpent(budgetStatus: BudgetStatus[]): number {
+  return budgetStatus.reduce((sum, budget) => budget.isPaused ? sum : sum + budget.spent, 0);
+}
+
 export function calculateUnassignedFunds(assignableFunds: number, budgetStatus: BudgetStatus[]): number {
   return assignableFunds - sumBudgetAvailable(budgetStatus);
 }

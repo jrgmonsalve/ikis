@@ -6,7 +6,7 @@ import { useAccounts } from "@/features/accounts/hooks";
 import type { CurrentUser } from "@/features/auth/api";
 import { BudgetStatusList } from "@/features/budgets/components/BudgetStatusList";
 import { useBudgetStatus, useCurrentCycle } from "@/features/budgets/hooks";
-import { calculateUnassignedFunds, sumBudgetLimit } from "@/features/budgets/summary";
+import { calculateUnassignedFunds, sumBudgetLimit, sumBudgetSpent } from "@/features/budgets/summary";
 import { flattenCategories } from "@/features/categories/flatten";
 import { useCategoryTree } from "@/features/categories/hooks";
 import { UpcomingCommitmentsCard } from "@/features/commitments/components/UpcomingCommitmentsCard";
@@ -36,6 +36,7 @@ export function Dashboard() {
       ?.filter((account) => account.type !== "credit_card" && account.archivedAt === null)
       .reduce((sum, account) => sum + account.balance, 0) ?? 0;
   const totalBudget = sumBudgetLimit(budgetStatus ?? []);
+  const spentBudget = sumBudgetSpent(budgetStatus ?? []);
   const unassigned = calculateUnassignedFunds(assignableFunds, budgetStatus ?? []);
   const showBudgetSummary = accounts !== undefined && budgetStatus !== undefined;
 
@@ -63,14 +64,18 @@ export function Dashboard() {
 
       {showBudgetSummary && (
         <div className="sticky top-0 z-10 border-b border-primary-foreground/20 bg-primary px-4 py-2 text-primary-foreground shadow-sm">
-          <dl className="mx-auto grid max-w-lg grid-cols-3 gap-2 text-xs sm:text-sm">
+          <dl className="mx-auto grid max-w-lg grid-cols-2 gap-x-4 gap-y-2 text-xs sm:grid-cols-[1fr_1fr_1.4fr_1fr] sm:text-sm">
             <div className="min-w-0">
               <dt>{t("dashboard.capital")}</dt>
               <dd className="break-words font-bold tabular-nums">{formatMoney(assignableFunds, "COP")}</dd>
             </div>
-            <div className="min-w-0 text-center">
+            <div className="min-w-0 text-right sm:text-center">
               <dt>{t("dashboard.totalBudget")}</dt>
               <dd className="break-words font-bold tabular-nums">{formatMoney(totalBudget, "COP")}</dd>
+            </div>
+            <div className="min-w-0 sm:text-center">
+              <dt>{t("dashboard.budgetSpent")}</dt>
+              <dd className="break-words font-bold tabular-nums">{formatMoney(spentBudget, "COP")}</dd>
             </div>
             <div className="min-w-0 text-right">
               <dt>{t("dashboard.budgetDifference")}</dt>

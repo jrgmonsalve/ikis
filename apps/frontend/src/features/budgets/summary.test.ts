@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { BudgetStatus } from "./api";
-import { calculateUnassignedFunds, sortBudgetStatusByExecution, sumBudgetAvailable, sumBudgetLimit } from "./summary";
+import { calculateUnassignedFunds, sortBudgetStatusByExecution, sumBudgetAvailable, sumBudgetLimit, sumBudgetSpent } from "./summary";
 
 function budget(amountLimit: number, spent: number): BudgetStatus {
   return { id: "b1", categoryId: "c1", period: "2026-07", periodEnd: "2026-07-31", amountLimit, spent, isPaused: false };
@@ -9,7 +9,13 @@ function budget(amountLimit: number, spent: number): BudgetStatus {
 it("excludes paused budgets from the dashboard totals", () => {
   const budgets = [budget(200, 50), { ...budget(800, 300), isPaused: true }];
   expect(sumBudgetLimit(budgets)).toBe(200);
+  expect(sumBudgetSpent(budgets)).toBe(50);
   expect(calculateUnassignedFunds(1000, budgets)).toBe(850);
+});
+
+it("includes spending above an active budget's limit in the executed total", () => {
+  expect(sumBudgetSpent([budget(200, 300), budget(400, 80)])).toBe(380);
+  expect(sumBudgetSpent([])).toBe(0);
 });
 
 describe("sumBudgetAvailable", () => {

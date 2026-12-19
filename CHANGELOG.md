@@ -1,5 +1,19 @@
 # Changelog de Ikis
 
+## 2026-12-19 · Pagos, presupuestos y categorías
+
+- En **Pagos**, cada compromiso recurrente tiene un botón **Editar** para abrir su formulario y acceder a **Desactivar**.
+- El resumen fijo del dashboard muestra el **Presupuesto ejecutado**, que suma los gastos del ciclo actual en los presupuestos activos.
+- **Configuración → Gestionar categorías** abre la pantalla de categorías y subcategorías.
+
+## 2026-12-18 · Presupuestos en producción
+
+- El lápiz de cada presupuesto activo permite editar su límite desde el dashboard. Al guardar, se actualizan el disponible de la categoría y el resumen.
+- Capital, Presupuesto y Diferencia permanecen visibles en una franja fija al hacer scroll en el dashboard.
+- Al pausar un presupuesto, sale del dashboard, deja de sumar al total y deja de bloquear gastos de su categoría. La pausa se mantiene entre ciclos y se conservan el límite y el historial.
+- En **Presupuestos → Pausados** se puede reactivar un presupuesto con su último límite o ajustarlo. Los gastos ya registrados en el ciclo cuentan para el disponible.
+- El despliegue aplicó la [migración de presupuestos](apps/backend/drizzle/migrations/0013_budget_pause.sql), que conserva activos los presupuestos existentes. [PR #1](https://github.com/jrgmonsalve/ikis/pull/1) · [Despliegue](https://github.com/jrgmonsalve/ikis/actions/runs/50366362328)
+
 ## 2026-12-16 · Cambios en desarrollo local
 
 ### Navegación, presupuestos y categorías

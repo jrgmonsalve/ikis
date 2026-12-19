@@ -160,11 +160,18 @@ export function CommitmentsPage() {
                   {t("commitments.dueOn", { date: dueDate(commitment) })} · {accountName(commitment.accountId)}
                   {commitment.categoryId && ` · ${categoryName(commitment.categoryId)}`}
                 </p>
-                {commitment.paidThisPeriod ? (
-                  <span className="text-sm font-medium">{t("commitments.paid")}</span>
-                ) : (
-                  <Button size="sm" className="self-end" disabled={markPaid.isPending} onClick={() => togglePaid(commitment)}>{t("commitments.markPaid")}</Button>
-                )}
+                <div className="flex flex-wrap items-center gap-2">
+                  {!commitment.loanNextPeriod && (
+                    <Button variant="outline" size="sm" aria-label={t("commitments.editNamed", { name: commitment.name })} onClick={() => openEdit(commitment)}>
+                      {t("commitments.editAction")}
+                    </Button>
+                  )}
+                  {commitment.paidThisPeriod ? (
+                    <span className="ml-auto text-sm font-medium">{t("commitments.paid")}</span>
+                  ) : (
+                    <Button size="sm" className="ml-auto" disabled={markPaid.isPending} onClick={() => togglePaid(commitment)}>{t("commitments.markPaid")}</Button>
+                  )}
+                </div>
                 {budgetError?.id === commitment.id && <p role="alert" className="text-sm text-destructive">
                   {t("movements.budgetExceeded", { remaining: formatMoney(budgetError.remaining, "COP") })}
                 </p>}
