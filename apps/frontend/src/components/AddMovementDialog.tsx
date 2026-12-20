@@ -37,6 +37,8 @@ function ExpenseForm({ editing, onSuccess }: { editing?: Transaction | null; onS
   const createTransaction = useCreateTransaction();
   const updateTransaction = useUpdateTransaction();
   const flatCategories = categories ? flattenCategories(categories) : [];
+  const unavailableCategories = new Set(categories?.filter((category) =>
+    category.availableThrough && category.availableThrough < today()).map((category) => category.id));
   const [budgetError, setBudgetError] = useState<number | null>(null);
 
   const { control, register, handleSubmit } = useForm<ExpenseFormValues>({
@@ -111,7 +113,7 @@ function ExpenseForm({ editing, onSuccess }: { editing?: Transaction | null; onS
                 </SelectValue>
               </SelectTrigger>
               <SelectContent>
-                {flatCategories.map((category) => (
+                {flatCategories.filter((category) => !unavailableCategories.has(category.id) || category.id === editing?.categoryId).map((category) => (
                   <SelectItem key={category.id} value={category.id}>
                     {category.label}
                   </SelectItem>

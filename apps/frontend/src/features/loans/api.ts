@@ -8,6 +8,7 @@ export type Loan = {
   id: string; name: string; currency: string; original: number; openingBalance: number; balance: number;
   priorInterest: number | null; rate: number; ratePeriod: "monthly" | "annual"; firstDue: string;
   nextDue: string; nextPeriod: string; installment: number; accountId: string; archivedAt: number | null;
+  categoryId: string | null;
   payments: LoanPayment[];
 };
 export function useLoans() {
@@ -19,7 +20,7 @@ export function useLoanChange() {
   const client = useQueryClient();
   return useMutation({
     mutationFn: ({ path, method, body }: Change) => apiFetch("/loans" + path, { method, body }),
-    onSuccess: () => Promise.all(["loans","accounts","commitments","transactions","budgets"].map(key =>
+    onSuccess: () => Promise.all(["loans","accounts","commitments","transactions","budgets","categories"].map(key =>
       client.invalidateQueries({ queryKey: [key] }))),
   });
 }

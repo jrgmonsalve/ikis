@@ -3,6 +3,8 @@ import { ChevronDown, Ellipsis } from "lucide-react";
 import type { FormEvent } from "react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
+import { todayDate } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -98,7 +100,17 @@ export function CategoriesPage() {
       )}
 
       <ul className="flex flex-col gap-2">
-        {categories?.map((category) => (
+        {categories?.map((category) => category.loanId ? (
+          <li key={category.id} className="flex min-h-14 items-center justify-between gap-2 rounded-xl border border-border bg-card px-3">
+            <div className="min-w-0 break-words">
+              <span className="font-medium">{category.name}</span>
+              {category.availableThrough && category.availableThrough < todayDate() && (
+                <p className="text-sm text-muted-foreground">{t("categories.archived")}</p>
+              )}
+            </div>
+            <Link className="text-sm text-primary underline" to={`/loans/${category.loanId}`}>{t("loans.viewLoan")}</Link>
+          </li>
+        ) : (
           <li key={category.id} className="relative rounded-xl border border-border bg-card px-3">
             <details className="group">
               <summary className="flex min-h-14 cursor-pointer list-none items-center gap-2 pr-11">

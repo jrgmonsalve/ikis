@@ -13,9 +13,10 @@ type BudgetStatusListProps = {
   budgetStatus: BudgetStatus[] | undefined;
   isLoading: boolean;
   categoryName: (id: string) => string;
+  categoryLoan?: (id: string) => string | null | undefined;
 };
 
-export function BudgetStatusList({ budgetStatus, isLoading, categoryName }: BudgetStatusListProps) {
+export function BudgetStatusList({ budgetStatus, isLoading, categoryName, categoryLoan }: BudgetStatusListProps) {
   const { t } = useTranslation();
   const [editing, setEditing] = useState<BudgetStatus | null>(null);
   const orderedBudgetStatus = sortBudgetStatusByExecution(budgetStatus?.filter((budget) => !budget.isPaused) ?? []);
@@ -35,6 +36,7 @@ export function BudgetStatusList({ budgetStatus, isLoading, categoryName }: Budg
       <ul className="flex flex-col gap-2">
         {orderedBudgetStatus.map((budget) => {
           const percent = Math.min(100, Math.round((budget.spent / budget.amountLimit) * 100));
+          const loanId = categoryLoan?.(budget.categoryId);
           return (
             <li key={budget.id} className="flex flex-col gap-2 rounded-xl border border-border bg-card p-3">
               <div className="flex items-center gap-2">
@@ -42,14 +44,14 @@ export function BudgetStatusList({ budgetStatus, isLoading, categoryName }: Budg
                 <span className="text-right font-medium tabular-nums">
                   {formatMoney(budget.amountLimit - budget.spent, "COP")} / {formatMoney(budget.amountLimit, "COP")}
                 </span>
-                <Button
+                {loanId ? <Link className="text-sm text-primary underline" to={`/loans/${loanId}`}>{t("loans.viewLoan")}</Link> : <Button
                   variant="ghost"
                   size="icon"
                   aria-label={t("budgets.limitFor", { name: categoryName(budget.categoryId) })}
                   onClick={() => setEditing(budget)}
                 >
                   <Pencil aria-hidden="true" />
-                </Button>
+                </Button>}
               </div>
               <Progress value={percent} className="[&_[data-slot=progress-track]]:h-5">
                 <span

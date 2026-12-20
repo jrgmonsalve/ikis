@@ -6,5 +6,7 @@ export const categories = sqliteTable("categories", {
   familyId: text("family_id").notNull(),
   parentId: text("parent_id").references((): AnySQLiteColumn => categories.id, { onDelete: "cascade" }),
   name: text("name").notNull(),
+  loanId: text("loan_id"),
+  availableThrough: text("available_through"),
   createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
 });

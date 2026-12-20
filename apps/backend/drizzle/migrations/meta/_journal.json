@@ -99,6 +99,13 @@
       "when": 1797612132894,
       "tag": "0013_budget_pause",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1797724917707,
+      "tag": "0014_loan_budget_integration",
+      "breakpoints": true
     }
   ]
 }

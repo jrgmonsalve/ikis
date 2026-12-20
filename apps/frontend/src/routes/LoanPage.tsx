@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAccounts } from "@/features/accounts/hooks";
+import { useBudgetStatus } from "@/features/budgets/hooks";
 import { LoanSummary } from "@/features/loans/LoanSummary";
 import { type Loan, useLoanChange, useLoans } from "@/features/loans/api";
 import { ApiError } from "@/lib/api-client";
@@ -78,9 +79,35 @@ export function NewLoanPage() {
   </div>;
 }
 
-type Mode = "view" | "installment" | "principal" | "edit";
+type PaymentMode = "installment" | "principal" | "edit";
+type Mode = "view" | "budget" | PaymentMode;
 
-function PaymentForm({ loan, mode, close }: { loan: Loan; mode: Exclude<Mode, "view">; close: () => void }) {
+function LoanBudgetForm({ loan, limit, close }: { loan: Loan; limit: number; close: () => void }) {
+  const { t } = useTranslation();
+  const change = useLoanChange();
+  const [amount, setAmount] = useState("");
+  const amountLimit = Number(amount);
+  const valid = Number.isSafeInteger(amountLimit) && amountLimit > limit;
+
+  return <form className="grid gap-3 rounded-xl border bg-card p-4" onSubmit={(event) => {
+    event.preventDefault();
+    if (valid && !change.isPending) {
+      change.mutate({ path: `/${loan.id}/budget`, method: "PATCH", body: { amountLimit } }, { onSuccess: close });
+    }
+  }}>
+    <Field label={t("loans.increaseBudget")}>
+      <Input type="number" inputMode="numeric" min={limit + 1} value={amount} onChange={(event) => setAmount(event.target.value)} autoFocus required />
+    </Field>
+    <p className="text-sm text-muted-foreground">{t("loans.budgetIncreaseHelp")}</p>
+    <SaveError error={change.error} />
+    <div className="flex gap-2">
+      <Button type="submit" disabled={!valid || change.isPending}>{t("categories.save")}</Button>
+      <Button type="button" variant="outline" onClick={close}>{t("categories.cancel")}</Button>
+    </div>
+  </form>;
+}
+
+function PaymentForm({ loan, mode, close }: { loan: Loan; mode: PaymentMode; close: () => void }) {
   const { t } = useTranslation();
   const change = useLoanChange();
   const [requestId] = useState(() => crypto.randomUUID());
@@ -114,6 +141,7 @@ function PaymentForm({ loan, mode, close }: { loan: Loan; mode: Exclude<Mode, "v
       <Field label={t("loans.paidDate")}><Input name="occurredAt" type="date" required defaultValue={todayDate()} /></Field>
     </>}
     <AccountField initial={loan.accountId} currency={loan.currency} />
+    {mode === "edit" && !loan.categoryId && <p className="text-sm text-muted-foreground">{t("loans.enableBudgetHelp")}</p>}
     {mode !== "edit" && valid && <div className="grid gap-1 text-sm" aria-live="polite">
       <p>{t("loans.paymentSplit", { amount: money(principal + interest), principal: money(principal), interest: money(interest) })}</p>
       <strong>{t("loans.after", { amount: money(loan.balance - principal) })}</strong>
@@ -132,6 +160,8 @@ function LoanDetail({ loan, initialMode }: { loan: Loan; initialMode: Mode }) {
   const [mode,setMode] = useState<Mode>(initialMode);
   const change = useLoanChange();
   const accounts = useAccounts();
+  const { data: budgets } = useBudgetStatus(todayDate());
+  const budget = budgets?.find((item) => item.categoryId === loan.categoryId);
   const money = (n: number) => formatMoney(n, loan.currency);
   function finish() {
     setMode("view");
@@ -142,11 +172,16 @@ function LoanDetail({ loan, initialMode }: { loan: Loan; initialMode: Mode }) {
     <h1 className="font-heading text-2xl">{t("loans.detail")}</h1>
     <LoanSummary loan={loan} />
     <p className="text-sm">{t("loans.rate")}: {new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 8 }).format(loan.rate)} % · {t("loans." + loan.ratePeriod)}</p>
-    {loan.archivedAt === null && (mode !== "view" ? <PaymentForm key={mode} loan={loan} mode={mode} close={finish} /> :
+    {budget && !budget.isPaused && (
+      <p className="text-sm">{t("loans.budgetSummary", { limit: money(budget.amountLimit), available: money(budget.amountLimit - budget.spent) })}</p>
+    )}
+    {loan.archivedAt === null && (mode === "budget" && budget ? <LoanBudgetForm loan={loan} limit={budget.amountLimit} close={finish} /> :
+      mode !== "view" && mode !== "budget" ? <PaymentForm key={mode} loan={loan} mode={mode} close={finish} /> :
       <div className="flex flex-wrap gap-2">
         <Button onClick={() => setMode("installment")}>{t("loans.pay")}</Button>
         {loan.balance > 0 && <Button variant="outline" onClick={() => setMode("principal")}>{t("loans.extra")}</Button>}
         <Button variant="ghost" onClick={() => setMode("edit")}>{t("loans.edit")}</Button>
+        {budget && <Button variant="outline" onClick={() => setMode("budget")}>{t("loans.increaseBudget")}</Button>}
         {loan.balance === 0 && <Button variant="outline" disabled={change.isPending} onClick={() => {
           if (window.confirm(t("loans.confirmClose"))) change.mutate({ path: "/" + loan.id + "/close", method: "POST" });
         }}>{t("loans.close")}</Button>}

@@ -1,5 +1,11 @@
 # Changelog de Ikis
 
+## Próxima versión
+
+- Al registrar un crédito se crean su categoría, su presupuesto del ciclo actual y su compromiso mensual. Las cuotas registradas consumen el presupuesto y los abonos extraordinarios reducen el capital.
+- Desde Créditos se puede cambiar la cuota y ampliar el límite del ciclo actual para registrar cuotas adicionales. El presupuesto bloquea las cuotas que superan el disponible.
+- Al cerrar el crédito se detienen los vencimientos. El presupuesto se pausa y la categoría se desactiva al terminar el ciclo, con el historial disponible.
+
 ## 2026-12-19 · Pagos, presupuestos y categorías
 
 - En **Pagos**, cada compromiso recurrente tiene un botón **Editar** para abrir su formulario y acceder a **Desactivar**.

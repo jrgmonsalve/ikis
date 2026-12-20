@@ -18,5 +18,6 @@ export const deleteCategory = async (
     throw new Error("Category not found");
   }
 
+  if (existing.loanId) throw new Error("Manage this category from its loan");
   await categoryRepository.delete(familyId, id);
 };

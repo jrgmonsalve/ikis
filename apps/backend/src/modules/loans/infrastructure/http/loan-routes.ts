@@ -27,6 +27,10 @@ loanRoutes.patch("/:id",async c => {
   await c.get("loans").edit(c.req.param("id"),await c.req.json());
   return c.body(null,204);
 });
+loanRoutes.patch("/:id/budget", async c => {
+  await c.get("loans").increaseBudget(c.req.param("id"), await c.req.json());
+  return c.body(null, 204);
+});
 loanRoutes.post("/:id/close",async c => {
   await c.get("loans").close(c.req.param("id"));
   return c.body(null,204);
