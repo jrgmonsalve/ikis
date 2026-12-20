@@ -68,6 +68,9 @@ categoryRoutes.patch("/:id", async (c) => {
     if (err instanceof Error && err.message === "Category not found") {
       return c.json({ error: err.message }, 404);
     }
+    if (err instanceof Error && err.message === "Manage this category from its loan") {
+      return c.json({ error: err.message }, 409);
+    }
     throw err;
   }
 });
@@ -83,6 +86,9 @@ categoryRoutes.delete("/:id", async (c) => {
   } catch (err) {
     if (err instanceof Error && err.message === "Category not found") {
       return c.json({ error: err.message }, 404);
+    }
+    if (err instanceof Error && err.message === "Manage this category from its loan") {
+      return c.json({ error: err.message }, 409);
     }
     throw err;
   }

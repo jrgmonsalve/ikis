@@ -24,6 +24,8 @@ export class DrizzleCategoryRepository implements CategoryRepository {
     const row: Category = {
       id: crypto.randomUUID(),
       createdAt: new Date(),
+      loanId: null,
+      availableThrough: null,
       ...input,
     };
 

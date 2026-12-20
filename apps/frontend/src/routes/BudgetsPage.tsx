@@ -28,7 +28,8 @@ export function BudgetsPage() {
 
   const flatCategories = categories ? flattenCategories(categories) : [];
   const categoryName = (id: string) => flatCategories.find((c) => c.id === id)?.label ?? id;
-  const rootCategories = categories?.map((category) => ({ id: category.id, label: category.name })) ?? [];
+  const rootCategories = categories?.filter((category) => !category.loanId).map((category) => ({ id: category.id, label: category.name })) ?? [];
+  const categoryLoan = (id: string) => categories?.find((category) => category.id === id)?.loanId;
   const budgetedCategoryIds = new Set(status?.map((b) => b.categoryId));
   const availableCategories = rootCategories.filter((c) => !budgetedCategoryIds.has(c.id));
   const activeBudgets = status?.filter((budget) => !budget.isPaused) ?? [];
@@ -83,9 +84,11 @@ export function BudgetsPage() {
             <li key={budget.id} className="flex flex-col gap-2 rounded-xl border border-border bg-card p-3">
               <div className="flex items-center justify-between">
                 <span className="font-medium">{categoryName(budget.categoryId)}</span>
-                <Button variant="ghost" size="sm" onClick={() => setEditing(budget)}>
+                {categoryLoan(budget.categoryId) ? (
+                  <Link className="text-sm text-primary underline" to={`/loans/${categoryLoan(budget.categoryId)}`}>{t("loans.viewLoan")}</Link>
+                ) : <Button variant="ghost" size="sm" onClick={() => setEditing(budget)}>
                   {t("budgets.editLimit")}
-                </Button>
+                </Button>}
               </div>
               <p className="font-medium">{t(overBudget ? "budgets.over" : "budgets.remaining", { amount: formatMoney(Math.abs(budget.amountLimit - budget.spent), "COP") })}</p>
               <Progress value={percent} className={overBudget ? "[&_[data-slot=progress-indicator]]:bg-destructive" : ""}>
@@ -111,9 +114,11 @@ export function BudgetsPage() {
                   <p className="font-medium">{categoryName(budget.categoryId)}</p>
                   <p className="text-sm text-muted-foreground">{formatMoney(budget.amountLimit, "COP")}</p>
                 </div>
-                <Button variant="outline" size="sm" onClick={() => setEditing(budget)}>
+                {categoryLoan(budget.categoryId) ? (
+                  <Link className="text-sm text-primary underline" to={`/loans/${categoryLoan(budget.categoryId)}`}>{t("loans.viewLoan")}</Link>
+                ) : <Button variant="outline" size="sm" onClick={() => setEditing(budget)}>
                   {t("budgets.reactivate")}
-                </Button>
+                </Button>}
               </li>
             ))}
           </ul>

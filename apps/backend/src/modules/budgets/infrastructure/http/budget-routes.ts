@@ -128,9 +128,14 @@ budgetRoutes.patch("/:id", async (c) => {
     return c.json({ error: "isPaused must be a boolean" }, 400);
   }
 
-  const budgetRepository = new DrizzleBudgetRepository(createDb(c.env.DB));
+  const db = createDb(c.env.DB);
+  const budgetRepository = new DrizzleBudgetRepository(db);
 
   try {
+    const current = await budgetRepository.findById(familyId, id);
+    if (current && (await new DrizzleCategoryRepository(db).findById(familyId, current.categoryId))?.loanId) {
+      return c.json({ error: "Manage this budget from its loan" }, 409);
+    }
     const budget = await updateBudget({ budgetRepository }, { familyId, id, changes: { amountLimit, isPaused } });
     return c.json(budget);
   } catch (err) {

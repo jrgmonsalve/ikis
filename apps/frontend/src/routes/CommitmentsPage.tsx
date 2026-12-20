@@ -249,7 +249,8 @@ export function CommitmentsPage() {
               </Select>
               {!selectedAccountId && <small>{t(accounts && !activeAccounts.length ? "commitments.needAccount" : "movements.selectAccount")}</small>}
             </div>
-            <CategoryPicker options={flatCategories} value={categoryId} onChange={setCategoryId} optional />
+            <CategoryPicker options={flatCategories.filter((item) => !categories?.find((category) => category.id === item.id)?.loanId)}
+              value={categoryId} onChange={setCategoryId} optional />
             {dialog?.mode === "edit" && (
               <div className="flex flex-col gap-2 border-t border-border pt-3">
                 <Button type="button" variant="outline" onClick={() => toggleArchived(dialog.commitment)} disabled={updateCommitment.isPending}>

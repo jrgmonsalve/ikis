@@ -35,6 +35,7 @@ export const createBudget = async (
   if (!category) {
     throw new Error("Category not found");
   }
+  if (category.loanId) throw new Error("Manage this budget from its loan");
   if (category.parentId !== null) {
     throw new Error("Budgets can only be created for parent categories");
   }

@@ -4,6 +4,8 @@ export type Category = {
   id: string;
   name: string;
   parentId: string | null;
+  loanId?: string | null;
+  availableThrough?: string | null;
   children: Category[];
 };
 

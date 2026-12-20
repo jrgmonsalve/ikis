@@ -90,7 +90,8 @@ export function Dashboard() {
           <AccountsSummaryCard accounts={accounts} isLoading={accountsLoading} />
           <LoansSection />
           <UpcomingCommitmentsCard commitments={upcomingCommitments} isLoading={upcomingCommitmentsLoading} />
-          <BudgetStatusList budgetStatus={budgetStatus} isLoading={budgetsLoading} categoryName={categoryName} />
+          <BudgetStatusList budgetStatus={budgetStatus} isLoading={budgetsLoading} categoryName={categoryName}
+            categoryLoan={(id) => categories?.find((category) => category.id === id)?.loanId} />
           <RecentTransactionsList transactions={transactions} isLoading={transactionsLoading} categoryName={categoryName} />
         </div>
       </div>

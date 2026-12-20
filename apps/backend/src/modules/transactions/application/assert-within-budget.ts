@@ -40,6 +40,10 @@ export const assertWithinBudget = async (
   { budgetRepository, familyRepository }: Dependencies,
   { familyId, category, occurredAt, requestedAmount, excluding = null, today = todayIsoDate() }: ExpenseCheck,
 ): Promise<void> => {
+  if (category.availableThrough && (today > category.availableThrough || occurredAt > category.availableThrough)) {
+    const retainsHistoricalCategory = excluding?.categoryId === category.id && occurredAt <= category.availableThrough;
+    if (!retainsHistoricalCategory) throw new Error("Category is inactive");
+  }
   const family = await familyRepository.findById(familyId);
   if (!family) {
     return;

@@ -20,5 +20,6 @@ export const renameCategory = async (
     throw new Error("Category not found");
   }
 
+  if (existing.loanId) throw new Error("Manage this category from its loan");
   return categoryRepository.update(familyId, id, { name });
 };
